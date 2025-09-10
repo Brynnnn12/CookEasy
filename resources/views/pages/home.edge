@@ -1,0 +1,196 @@
+@component('layouts/app')
+
+  @slot('title')
+    CookEasy - Temukan Resep Makanan Favoritmu
+  @endslot
+  @slot('main')
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-orange-500 to-orange-600 text-white py-16">
+      <div class="container mx-auto px-4 text-center">
+        <h2 class="text-4xl font-bold mb-4">
+          Temukan Inspirasi Masak Hari Ini
+        </h2>
+        <p class="text-xl mb-8">
+          Ribuan resep masakan Indonesia dan internasional siap membantumu membuat hidangan lezat
+        </p>
+        <a
+          href="{{ route('recipes.index') }}"
+          class="bg-white text-orange-600 px-6 py-3 rounded-full font-bold hover:bg-orange-100 transition duration-300"
+        >Jelajahi Resep</a>
+      </div>
+    </section>
+
+    <!-- Fitur Utama -->
+    <section class="py-16 bg-white">
+      <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-12">
+          Fitur Utama
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="text-center p-6 bg-gray-50 rounded-lg shadow-md">
+            <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-8 w-8 text-orange-500"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
+                />
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold mb-2">
+              List Resep
+            </h3>
+            <p class="text-gray-600">
+              Lihat semua resep yang tersedia dalam koleksi kami
+            </p>
+          </div>
+
+          <div class="text-center p-6 bg-gray-50 rounded-lg shadow-md">
+            <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-8 w-8 text-orange-500"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+                />
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold mb-2">
+              Tambah & Edit Resep
+            </h3>
+            <p class="text-gray-600">
+              Tambahkan resep baru atau edit resep yang sudah ada
+            </p>
+          </div>
+
+          <div class="text-center p-6 bg-gray-50 rounded-lg shadow-md">
+            <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-8 w-8 text-orange-500"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"
+                />
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold mb-2">
+              Kategori
+            </h3>
+            <p class="text-gray-600">
+              Temukan resep berdasarkan kategori makanan
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Daftar Resep -->
+    <section id="resep" class="py-16 bg-gray-50">
+      <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-12">
+          Resep Terbaru
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          @each(recipe in recipes)
+            <div class="bg-white rounded-lg shadow-md overflow-hidden">
+              <img
+                src="https://via.placeholder.com/400x250/FFA726/FFFFFF?text={{ recipe.title }}"
+                alt="{{ recipe.title }}"
+                class="w-full h-48 object-cover"
+              />
+              <div class="p-6">
+                <div class="flex justify-between items-center mb-2">
+                  <span class="bg-orange-100 text-orange-800 text-xs px-2 py-1 rounded-full">
+                    {{ recipe.category?.name || 'Uncategorized' }}
+                  </span>
+                  <span class="text-gray-500 text-sm">
+                    {{ recipe.createdAt.toFormat('dd MMM yyyy') }}
+                  </span>
+                </div>
+                <h3 class="text-xl font-semibold mt-2 mb-2">
+                  {{ recipe.title }}
+                </h3>
+                <p class="text-gray-600 mb-4">
+                  {{ recipe.ingredients.substring(0, 100) }}...
+                </p>
+                <a
+                  href="{{ route('recipes.show', { id: recipe.id }) }}"
+                  class="text-orange-500 font-medium hover:underline"
+                >
+                  Lihat Resep →
+                </a>
+              </div>
+            </div>
+          @endeach
+        </div>
+
+        <div class="text-center mt-12">
+          <a
+            href="{{ route('recipes.index') }}"
+            class="bg-orange-500 text-white px-6 py-3 rounded-lg font-medium hover:bg-orange-600 transition duration-300"
+          >Lihat Semua Resep</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kategori -->
+    <section id="kategori" class="py-16 bg-white">
+      <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-12">
+          Kategori Resep
+        </h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          @each(category in categories)
+            <a
+              href="{{ route('categories.show', { id: category.id }) }}"
+              class="bg-orange-100 text-orange-800 py-4 px-6 rounded-lg text-center hover:bg-orange-200 transition duration-300"
+            >
+              <h3 class="font-medium">
+                {{ category.name }}
+              </h3>
+            </a>
+          @endeach
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-16 bg-orange-500 text-white">
+      <div class="container mx-auto px-4 text-center">
+        <h2 class="text-3xl font-bold mb-4">
+          Punya Resep Lezat?
+        </h2>
+        <p class="text-xl mb-8">
+          Bagikan resep masakanmu dengan komunitas kami
+        </p>
+        <a
+          href="{{ route('recipes.create') }}"
+          class="bg-white text-orange-500 px-6 py-3 rounded-lg font-bold hover:bg-gray-100 transition duration-300"
+        >Tambah Resep Baru</a>
+      </div>
+    </section>
+
+  @endslot
+@endcomponent

@@ -1,0 +1,94 @@
+@component('layouts/app')
+
+  @slot('title')
+    {{ category.name }}
+  @endslot
+  @slot('main')
+
+    <div class="container mx-auto px-4 py-8">
+      <div class="max-w-4xl mx-auto">
+        <!-- Category Header -->
+        <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+          <div class="flex justify-between items-center">
+            <div>
+              <h1 class="text-3xl font-bold text-gray-900">
+                {{ category.name }}
+              </h1>
+              <p class="text-gray-600 mt-2">
+                Kategori resep
+              </p>
+            </div>
+            <div class="flex space-x-2">
+              <a
+                href="/categories/{{ category.id }}/edit"
+                class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-md text-sm font-medium"
+              >
+                Edit
+              </a>
+              <form method="POST" action="/categories/{{ category.id }}?_method=DELETE" class="inline">
+                <button
+                  type="submit"
+                  class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-md text-sm font-medium"
+                  onclick="return confirm('Are you sure you want to delete this category?')"
+                >
+                  Delete
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recipes in this Category -->
+        <div class="bg-white rounded-lg shadow-md p-6">
+          <h2 class="text-2xl font-bold text-gray-900 mb-6">
+            Resep dalam Kategori Ini
+          </h2>
+
+          @if(recipes && recipes.length > 0)
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              @each(recipe in recipes)
+                <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                  <h3 class="text-lg font-semibold text-gray-900 mb-2">
+                    <a href="/recipes/{{ recipe.id }}" class="hover:text-orange-600">{{ recipe.title }}</a>
+                  </h3>
+                  <p class="text-gray-600 text-sm mb-3 line-clamp-2">
+                    {{ recipe.ingredients.substring(0, 100) }}...
+                  </p>
+                  <a
+                    href="/recipes/{{ recipe.id }}"
+                    class="text-orange-500 hover:text-orange-600 text-sm font-medium"
+                  >
+                    Lihat Resep →
+                  </a>
+                </div>
+              @endeach
+            </div>
+          @else
+            <div class="text-center py-12">
+              <p class="text-gray-500 text-lg">
+                Belum ada resep dalam kategori ini.
+              </p>
+              <a
+                href="/recipes/create"
+                class="inline-block mt-4 bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-md font-medium"
+              >
+                Tambah Resep Pertama
+              </a>
+            </div>
+          @endif
+        </div>
+
+        <!-- Back Button -->
+        <div class="mt-8 text-center">
+          <a
+            href="/categories"
+            class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-3 rounded-md font-medium"
+          >
+            ← Kembali ke Daftar Kategori
+          </a>
+        </div>
+      </div>
+    </div>
+
+  @endslot
+@endcomponent
